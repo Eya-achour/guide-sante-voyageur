@@ -5,6 +5,7 @@ import '../data/destinations_data.dart';
 import '../models/destination.dart';
 import '../models/voyageur.dart';
 import '../services/trips_repository.dart';
+import '../models/voyage.dart';
 
 /// Écran de planification : le voyageur renseigne son profil
 /// et l'application génère sa checklist.
@@ -50,7 +51,7 @@ class _TripPlannerScreenState extends State<TripPlannerScreen> {
     };
   }
 
-  void _valider() {
+    void _valider() {
     if (!_formKey.currentState!.validate()) return;
 
     final voyageur = Voyageur(
@@ -67,7 +68,15 @@ class _TripPlannerScreenState extends State<TripPlannerScreen> {
       _destination!,
     );
 
-        Navigator.push(
+    TripsRepository.instance.ajouter(
+      Voyage(
+        voyageur: voyageur,
+        destination: _destination!,
+        elements: checklist,
+      ),
+    );
+
+    Navigator.push(
       context,
       MaterialPageRoute(
         builder: (_) => ChecklistScreen(
