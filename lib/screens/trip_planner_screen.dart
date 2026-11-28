@@ -1,3 +1,4 @@
+import 'checklist_screen.dart';
 import 'package:flutter/material.dart';
 
 import '../data/destinations_data.dart';
@@ -66,11 +67,13 @@ class _TripPlannerScreenState extends State<TripPlannerScreen> {
       _destination!,
     );
 
-    // Provisoire : on affichera la checklist dans un écran à l'étape suivante.
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          'Checklist créée : ${checklist.length} éléments pour ${_destination!.nom}',
+        Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ChecklistScreen(
+          voyageur: voyageur,
+          destination: _destination!,
+          elements: checklist,
         ),
       ),
     );
