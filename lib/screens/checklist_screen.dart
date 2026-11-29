@@ -5,6 +5,7 @@ import '../models/destination.dart';
 import '../models/voyageur.dart';
 import '../widgets/checklist_tile.dart';
 import '../widgets/progress_header.dart';
+import 'package:share_plus/share_plus.dart';
 
 /// Écran de la checklist : éléments groupés par catégorie, avec progression.
 class ChecklistScreen extends StatefulWidget {
@@ -29,7 +30,37 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
   void _changer(ChecklistItem item, bool valeur) {
     setState(() => item.estCoche = valeur);
   }
+    String _texteAPartager() {
+    final categories = <String, List<ChecklistItem>>{};
+    for (final element in widget.elements) {
+      categories.putIfAbsent(element.categorie, () => []).add(element);
+    }
 
+    final lignes = <String>[
+      'Checklist santé : ${widget.destination.nom}',
+      '${widget.voyageur.nom} · ${widget.voyageur.dureeSejour} jours',
+      '',
+    ];
+    for (final entree in categories.entries) {
+      lignes.add(entree.key);
+      for (final item in entree.value) {
+        lignes.add('${item.estCoche ? '[x]' : '[ ]'} ${item.libelle}');
+      }
+      lignes.add('');
+    }
+    lignes.add('$_nbCoches / ${widget.elements.length} éléments prêts');
+    lignes.add('Information indicative : consultez un médecin avant de voyager.');
+    return lignes.join('\n');
+  }
+
+  Future<void> _partager() async {
+    await SharePlus.instance.share(
+      ShareParams(
+        text: _texteAPartager(),
+        subject: 'Checklist santé : ${widget.destination.nom}',
+      ),
+    );
+  }
   @override
   Widget build(BuildContext context) {
     // Regroupe les éléments par catégorie, en gardant l'ordre.
@@ -39,7 +70,16 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text('Checklist : ${widget.destination.nom}')),
+        appBar: AppBar(
+        title: Text('Checklist : ${widget.destination.nom}'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.share),
+            tooltip: 'Partager la checklist',
+            onPressed: _partager,
+          ),
+        ],
+      ),
       body: Column(
         children: [
           Padding(
