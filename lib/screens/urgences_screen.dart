@@ -1,5 +1,3 @@
-import 'urgences_screen.dart';
-
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -47,6 +45,16 @@ class _UrgencesScreenState extends State<UrgencesScreen> {
     }
   }
 
+  Future<void> _ouvrirSiteOfficiel() async {
+    final ok = await launchUrl(
+      Uri.parse(_choisie.lienOfficiel),
+      mode: LaunchMode.externalApplication,
+    );
+    if (!ok && mounted) {
+      _message('Impossible d\'ouvrir le lien');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -91,6 +99,12 @@ class _UrgencesScreenState extends State<UrgencesScreen> {
             onPressed: _chercherHopital,
             icon: const Icon(Icons.local_hospital),
             label: const Text('Trouver un hôpital sur la carte'),
+          ),
+          const SizedBox(height: 8),
+          TextButton.icon(
+            onPressed: _ouvrirSiteOfficiel,
+            icon: const Icon(Icons.open_in_new),
+            label: const Text('Vérifier sur le site officiel'),
           ),
           const SizedBox(height: 16),
           const Text(
