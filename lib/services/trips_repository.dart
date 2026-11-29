@@ -2,10 +2,21 @@ import '../data/checklist_data.dart';
 import '../models/checklist_item.dart';
 import '../models/destination.dart';
 import '../models/voyageur.dart';
+import '../models/voyage.dart';
 
 class TripsRepository {
   static final TripsRepository instance = TripsRepository._();
   TripsRepository._();
+  
+  final List<Voyage> _voyages = [];
+
+  List<Voyage> get voyages => List.unmodifiable(_voyages);
+
+  void ajouter(Voyage voyage) => _voyages.add(voyage);
+
+  void supprimer(Voyage voyage) => _voyages.remove(voyage);
+
+  void inserer(int index, Voyage voyage) => _voyages.insert(index, voyage);
 
   /// Vrai si l'un des risques de la destination contient un des mots-clés.
   bool _risqueContient(Destination destination, List<String> motsCles) {
