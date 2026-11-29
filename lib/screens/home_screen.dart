@@ -4,6 +4,7 @@ import '../data/toutes_destinations.dart';
 import '../models/destination.dart';
 import '../widgets/destination_card.dart';
 import 'detail_screen.dart';
+import 'trips_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -75,7 +76,19 @@ class _HomeScreenState extends State<HomeScreen> {
     final resultats = _resultats;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Guide santé du voyageur')),
+            appBar: AppBar(
+        title: const Text('Guide santé du voyageur'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.luggage),
+            tooltip: 'Mes voyages',
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const TripsScreen()),
+            ),
+          ),
+        ],
+      ),
       body: Column(
         children: [
           Padding(
