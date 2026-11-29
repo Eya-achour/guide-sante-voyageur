@@ -5,6 +5,7 @@ import '../models/destination.dart';
 import '../widgets/destination_card.dart';
 import 'detail_screen.dart';
 import 'trips_screen.dart';
+import 'urgences_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -79,6 +80,16 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: const Text('Guide santé du voyageur'),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.local_hospital),
+            tooltip: 'Urgences',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const UrgencesScreen()),
+              );
+            },
+          ),
           IconButton(
             icon: const Icon(Icons.luggage),
             tooltip: 'Mes voyages',
