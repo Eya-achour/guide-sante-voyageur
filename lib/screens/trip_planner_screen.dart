@@ -1,7 +1,7 @@
 import 'checklist_screen.dart';
 import 'package:flutter/material.dart';
 
-import '../data/destinations_data.dart';
+import '../data/toutes_destinations.dart';
 import '../models/destination.dart';
 import '../models/voyageur.dart';
 import '../services/trips_repository.dart';
@@ -119,7 +119,7 @@ class _TripPlannerScreenState extends State<TripPlannerScreen> {
                   labelText: 'Destination',
                   border: OutlineInputBorder(),
                 ),
-                items: destinationsData
+                items: toutesDestinations                
                     .map(
                       (d) => DropdownMenuItem<Destination>(
                         value: d,
