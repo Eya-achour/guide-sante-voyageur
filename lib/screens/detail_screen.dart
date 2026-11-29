@@ -6,6 +6,8 @@ import '../widgets/risk_chip.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'trip_planner_screen.dart';
+
 class DetailScreen extends StatelessWidget {
   final Destination destination;
 
@@ -164,6 +166,23 @@ class DetailScreen extends StatelessWidget {
                       ),
                     ),
                   ],
+                ),
+                const SizedBox(height: 12),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) =>
+                              TripPlannerScreen(destination: destination),
+                        ),
+                      );
+                    },
+                    icon: const Icon(Icons.luggage),
+                    label: const Text('Planifier ce voyage'),
+                  ),
                 ),
                 const SizedBox(height: 16),
                 const Text(
